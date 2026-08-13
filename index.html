@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PECS Self-Rating Questionnaire | KSP</title>
+<style>
+:root{
+  --navy:#071a67;
+  --blue:#0b4fba;
+  --sky:#eaf4ff;
+  --green:#2f8f68;
+  --gold:#e6b83f;
+  --ink:#172033;
+  --muted:#667085;
+  --line:#d9e2ef;
+  --bg:#f5f8fc;
+  --white:#fff;
+  --danger:#b42318;
+  --shadow:0 12px 35px rgba(7,26,103,.10);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;padding:28px 20px 34px}
+.header-inner{max-width:1100px;margin:auto}
+.brand{display:flex;align-items:center;gap:14px}
+.brand-mark{width:48px;height:48px;border-radius:14px;background:#fff;color:var(--navy);display:grid;place-items:center;font-weight:900;font-size:17px}
+h1{font-size:clamp(24px,4vw,38px);margin:0 0 6px}
+.subtitle{margin:0;color:#dbe8ff}
+.container{max-width:1100px;margin:-18px auto 50px;padding:0 18px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:24px}
+.intro{display:grid;grid-template-columns:1.4fr .8fr;gap:20px}
+@media(max-width:800px){.intro{grid-template-columns:1fr}}
+.notice{background:var(--sky);border-left:5px solid var(--blue);padding:16px;border-radius:12px}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:15px}
+.scale div{padding:12px 8px;text-align:center;border-radius:10px;background:#f3f6fa;font-weight:700}
+.scale small{display:block;color:var(--muted);font-weight:500;margin-top:3px}
+.progress-wrap{margin:24px 0 12px}
+.progress-top{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--muted)}
+.progress{height:10px;background:#e7edf5;border-radius:20px;overflow:hidden;margin-top:8px}
+.progress>div{height:100%;background:linear-gradient(90deg,var(--blue),var(--green));transition:.25s}
+.question-card{margin-top:16px}
+.qnum{font-weight:800;color:var(--blue);font-size:14px}
+.question{font-size:20px;line-height:1.4;margin:8px 0 18px;font-weight:700}
+.rating-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.rating input{display:none}
+.rating label{display:block;border:2px solid var(--line);border-radius:14px;padding:14px 8px;text-align:center;cursor:pointer;background:#fff;transition:.15s}
+.rating label:hover{border-color:#8bb5e8;transform:translateY(-1px)}
+.rating input:checked+label{background:var(--navy);border-color:var(--navy);color:#fff}
+.rating strong{display:block;font-size:22px}
+.rating span{font-size:12px}
+.actions{display:flex;justify-content:space-between;gap:12px;margin-top:18px}
+button{border:0;border-radius:12px;padding:13px 18px;font-weight:800;cursor:pointer;font-size:15px}
+.btn-primary{background:var(--navy);color:#fff}
+.btn-secondary{background:#edf2f7;color:var(--ink)}
+.btn-green{background:var(--green);color:#fff}
+button:disabled{opacity:.45;cursor:not-allowed}
+.error{color:var(--danger);font-size:14px;font-weight:700;margin-top:10px}
+.results{display:none}
+.results.show{display:block}
+.score-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(max-width:700px){.score-grid{grid-template-columns:1fr}}
+.score-card{border:1px solid var(--line);border-radius:15px;padding:15px;background:#fff}
+.score-head{display:flex;justify-content:space-between;gap:10px}
+.score{font-size:24px;font-weight:900;color:var(--navy)}
+.bar{height:9px;background:#edf1f6;border-radius:10px;margin:10px 0 7px;overflow:hidden}
+.bar div{height:100%;background:linear-gradient(90deg,var(--blue),var(--green))}
+.muted{color:var(--muted);font-size:13px}
+.highlight{background:linear-gradient(135deg,#eef7ff,#f0fff7);border:1px solid #cfe5df}
+.total{font-size:32px;font-weight:900;color:var(--navy)}
+table{width:100%;border-collapse:collapse;margin-top:12px}
+th,td{padding:11px;border-bottom:1px solid var(--line);text-align:left}
+th{background:#edf5ff}
+.disclaimer{font-size:13px;color:var(--muted);line-height:1.6}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:22px}
+.hidden{display:none!important}
+
+.radar-card{margin-top:16px}
+.radar-wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,.7fr);gap:22px;align-items:center}
+@media(max-width:800px){.radar-wrap{grid-template-columns:1fr}}
+.radar-box{background:linear-gradient(180deg,#fbfdff,#f4f8fc);border:1px solid var(--line);border-radius:18px;padding:10px;min-height:420px;display:grid;place-items:center}
+#radarSvg{width:100%;max-width:620px;height:auto;overflow:visible}
+.radar-legend{padding:6px 2px}
+.legend-title{font-weight:900;color:var(--navy);font-size:18px;margin-bottom:12px}
+.legend-item{display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid #edf1f5;font-size:13px}
+.legend-dot{width:9px;height:9px;border-radius:50%;background:var(--blue);flex:0 0 auto}
+.graph-note{background:var(--sky);border-radius:12px;padding:13px;margin-top:14px;font-size:13px;line-height:1.55}
+
+@media print{
+  header{background:#fff;color:#000;padding:10px}
+  .container{margin:0;max-width:none}
+  .no-print{display:none!important}
+  .results{display:block!important}
+  .radar-box{border:0;background:#fff}
+  #radarSvg{max-width:560px}
+  .card{box-shadow:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-mark">PEC</div>
+      <div>
+        <h1>Personal Entrepreneurial Competencies</h1>
+        <p class="subtitle">Self-Rating Questionnaire • KSP – Entrepreneurial Mindsetting</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section id="intro" class="card intro">
+    <div>
+      <h2>Know Your Entrepreneurial Strengths</h2>
+      <p>This self-rating activity contains 55 brief statements. Rate how well each statement describes you <strong>right now</strong>. There are no right or wrong answers.</p>
+      <div class="notice"><strong>Be honest.</strong> The value of the exercise comes from an accurate picture of your current habits, not from getting the highest score.</div>
+    </div>
+    <div>
+      <h3>Rating Scale</h3>
+      <div class="scale">
+        <div>5<small>Always</small></div>
+        <div>4<small>Usually</small></div>
+        <div>3<small>Sometimes</small></div>
+        <div>2<small>Rarely</small></div>
+        <div>1<small>Never</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="quiz" class="card no-print">
+    <div class="progress-wrap">
+      <div class="progress-top"><span id="progressText">Question 1 of 55</span><span id="percent">2%</span></div>
+      <div class="progress"><div id="progressBar" style="width:2%"></div></div>
+    </div>
+    <div class="question-card">
+      <div class="qnum" id="qnum"></div>
+      <div class="question" id="question"></div>
+      <div class="rating-grid" id="ratings"></div>
+      <div id="error" class="error"></div>
+    </div>
+    <div class="actions">
+      <button class="btn-secondary" id="prevBtn" onclick="prevQuestion()">← Back</button>
+      <button class="btn-primary" id="nextBtn" onclick="nextQuestion()">Next →</button>
+    </div>
+  </section>
+
+  <section id="results" class="results">
+    <div class="card highlight">
+      <h2>Your PEC Profile</h2>
+      <p>These scores summarize the ten entrepreneurial competencies measured by the questionnaire.</p>
+      <div class="total" id="totalScore">—</div>
+      <div class="muted">Total Corrected PEC Score</div>
+    </div>
+
+    <div class="card radar-card">
+      <h3>PEC Profile Graph</h3>
+      <p class="muted">Your corrected scores are plotted across the 10 entrepreneurial competencies. Higher points indicate stronger self-rated competency areas.</p>
+      <div class="radar-wrap">
+        <div class="radar-box">
+          <svg id="radarSvg" viewBox="0 0 620 560" role="img" aria-label="Personal Entrepreneurial Competencies radar profile graph"></svg>
+        </div>
+        <div class="radar-legend">
+          <div class="legend-title">Your Profile</div>
+          <div id="radarLegend"></div>
+          <div class="graph-note"><strong>How to read it:</strong> The outer ring represents 25 points. Look for the areas where your profile extends farther outward, then consider which areas you want to strengthen.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h3>Score Details</h3>
+      <div class="score-grid" id="scoreGrid"></div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h3>Correction Factor</h3>
+      <p id="correctionText"></p>
+      <div class="disclaimer">The correction factor is used to account for a very favorable self-image. The questionnaire specifies that a correction is applied when the correction-factor score is 20 or greater.</div>
+    </div>
+
+    <div class="card no-print" style="margin-top:16px">
+      <h3>What Your Profile Can Tell You</h3>
+      <p>Look first at your strongest areas, then identify one or two competencies you want to strengthen. The purpose is not to label you—it is to give you a starting point for development.</p>
+      <div class="actions">
+        <button class="btn-secondary" onclick="restart()">Retake Questionnaire</button>
+        <button class="btn-green" onclick="window.print()">Print / Save Results</button>
+      </div>
+    </div>
+
+    <footer>Based on the uploaded KSP – Entrepreneurial Mindsetting PECS Self-Rating Questionnaire.</footer>
+  </section>
+</main>
+
+<script>
+const questions = [
+"I look for things that need to be done",
+"When faced with a difficult problem, I spend a lot of time trying to find a solution",
+"I complete my work on time",
+"It bothers me when things are not done very well",
+"I prefer situations in which I can control the outcomes as much as possible",
+"I like to think about the future",
+"When starting a new task or project, I gather a great deal of information before going ahead",
+"I plan a large project by breaking it down into smaller task",
+"I get others to support my recommendations",
+"I feel confident that I will succeed at whatever I try to do",
+"No matter whom I am talking to, I'm a good listener",
+"I do things that need to be done before being asked to by others",
+"I try several times to get people to do what I would like them to do",
+"I keep the promises I make",
+"My own work is better than that of other people I work with",
+"I don't try something new without making sure I will succeed",
+"It is a waste of time to worry about what to do with your life",
+"I seek the advice of people who know a lot about the tasks I am working on",
+"I think about the advantages and disadvantages or different ways of accomplishing things",
+"I do not spend much time thinking how to influence others",
+"I change my mind if others strongly disagree with me",
+"I feel resentful when I do not get my way",
+"I like challenges and new opportunities",
+"When something gets in the way of what I am trying to do, I keep on trying to accomplish what I want",
+"I am happy to do someone else’s work, and if necessary, to get the job done on time",
+"It bothers me when my time is wasted",
+"I weigh my chances of succeeding or failing before I decide to do something",
+"The more specific I can be about what I want out of life, the more chance I have to succeed",
+"I take action without wasting time gathering information",
+"I try to think of all the problems I may encounter and plan what to do if each problem occurs",
+"I get important people to help me accomplish my goals",
+"When trying something difficult or challenging, I feel confident that I will succeed",
+"In the past, I have had failures",
+"I prefer activities that I know well and with which I am comfortable",
+"When faced with a major difficulty, I quickly go on to other things",
+"When I am doing a job for someone, I make a special effort to make sure that person is happy with my work",
+"I am never entirely happy with the way in which things are done; I always think there must be a better way",
+"I do things that are risky",
+"I have a very clear plan for my life",
+"When working on a project for someone, I ask many questions to be sure I understand what that person wants",
+"I deal with problems as they arise, rather than spend time trying to anticipate them",
+"In order to reach my goals, I think of solutions that benefit everyone involved in the problem",
+"I do very good work",
+"There have been occasions when I took advantage of someone",
+"I try things that are very new and different from what I have done before",
+"I try several ways to overcome things that get in the way of reaching my goals",
+"My family and personal life are more important to me than work deadlines I set for myself",
+"I find ways to complete tasks faster at work and at home",
+"I do things that others consider risky",
+"I am as concerned about my meeting my weekly goals as I am for my yearly goals",
+"I go to several sources for information to help me with my tasks or projects",
+"If one approach to a problem does not work, I think of another approach",
+"I am able to get people who have strong opinions or ideas to change their minds",
+"I stick with my decisions even if others disagree strongly with me",
+"When I don’t know something, I do not mind admitting it"
+];
+
+const pecs = [
+ {name:"Opportunity Seeking", items:[1,12,23,-34,45]},
+ {name:"Persistence", items:[2,13,24,-35,46]},
+ {name:"Commitment to Work Contract", items:[3,14,25,36,-47]},
+ {name:"Demand for Quality and Efficiency", items:[4,15,26,37,-48]},
+ {name:"Risk Taking", items:[5,-16,27,38,49]},
+ {name:"Goal Setting", items:[6,-17,28,39,50]},
+ {name:"Information Seeking", items:[7,18,-29,40,51]},
+ {name:"Systematic Planning and Monitoring", items:[8,19,30,-41,52]},
+ {name:"Persuasion and Networking", items:[9,-20,31,42,53]},
+ {name:"Self-Confidence", items:[10,-21,32,43,54]}
+];
+
+let current=0;
+let answers=Array(55).fill(null);
+
+function render(){
+  document.getElementById("qnum").textContent="QUESTION "+(current+1);
+  document.getElementById("question").textContent=questions[current];
+  const ratings=document.getElementById("ratings");
+  ratings.innerHTML="";
+  [["5","Always"],["4","Usually"],["3","Sometimes"],["2","Rarely"],["1","Never"]].forEach(([v,label])=>{
+    const wrap=document.createElement("div"); wrap.className="rating";
+    const id="r"+v;
+    wrap.innerHTML=`<input type="radio" name="rating" id="${id}" value="${v}" ${answers[current]==v?"checked":""}>
+      <label for="${id}"><strong>${v}</strong><span>${label}</span></label>`;
+    wrap.querySelector("input").addEventListener("change",e=>{answers[current]=Number(e.target.value);document.getElementById("error").textContent=""});
+    ratings.appendChild(wrap);
+  });
+  const pct=Math.round(((current+1)/55)*100);
+  document.getElementById("progressText").textContent=`Question ${current+1} of 55`;
+  document.getElementById("percent").textContent=pct+"%";
+  document.getElementById("progressBar").style.width=pct+"%";
+  document.getElementById("prevBtn").disabled=current===0;
+  document.getElementById("nextBtn").textContent=current===54?"See My Results →":"Next →";
+}
+function nextQuestion(){
+  if(answers[current]===null){document.getElementById("error").textContent="Please select a rating before continuing.";return}
+  if(current<54){current++;render()}else{showResults()}
+}
+function prevQuestion(){if(current>0){current--;render()}}
+function calc(){
+  const raw=pecs.map(p=>p.items.reduce((sum,n)=>sum+(n>0?answers[n-1]:-answers[Math.abs(n)-1]),6));
+  const correction=answers[10]-answers[21]-answers[32]-answers[43]+answers[54]+18;
+  let subtract=0;
+  if(correction>=24) subtract=7;
+  else if(correction>=22) subtract=5;
+  else if(correction>=20) subtract=3;
+  const corrected=raw.map(x=>x-subtract);
+  return {raw,correction,subtract,corrected,total:corrected.reduce((a,b)=>a+b,0)};
+}
+
+function drawRadar(scores){
+  const svg=document.getElementById("radarSvg");
+  const legend=document.getElementById("radarLegend");
+  svg.innerHTML="";
+  legend.innerHTML="";
+
+  const NS="http://www.w3.org/2000/svg";
+  const cx=310, cy=275, R=195, max=25;
+  const n=10;
+
+  function point(i,value){
+    const a=(-Math.PI/2)+(i*2*Math.PI/n);
+    const rr=R*(value/max);
+    return [cx+rr*Math.cos(a), cy+rr*Math.sin(a)];
+  }
+  function polygonPoints(value){
+    return Array.from({length:n},(_,i)=>point(i,value).join(",")).join(" ");
+  }
+  function make(tag,attrs){
+    const el=document.createElementNS(NS,tag);
+    Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,v));
+    return el;
+  }
+
+  // Background rings: 5, 10, 15, 20, 25
+  [5,10,15,20,25].forEach(v=>{
+    svg.appendChild(make("polygon",{
+      points:polygonPoints(v),
+      fill:"none",
+      stroke:"#d8e2ee",
+      "stroke-width":v===25?2:1
+    }));
+  });
+
+  // Axis spokes and labels.
+  pecs.forEach((p,i)=>{
+    const [x,y]=point(i,25);
+    svg.appendChild(make("line",{
+      x1:cx,y1:cy,x2:x,y2:y,stroke:"#d8e2ee","stroke-width":1
+    }));
+
+    const a=(-Math.PI/2)+(i*2*Math.PI/n);
+    const lx=cx+(R+32)*Math.cos(a);
+    const ly=cy+(R+32)*Math.sin(a);
+    const text=make("text",{
+      x:lx,y:ly,
+      fill:"#172033",
+      "font-size":"12",
+      "font-weight":"700",
+      "text-anchor":Math.abs(lx-cx)<12?"middle":(lx<cx?"end":"start"),
+      "dominant-baseline":"middle"
+    });
+    const words=p.name.split(" ");
+    const maxChars=18;
+    let line="";
+    let lines=[];
+    words.forEach(w=>{
+      if((line+" "+w).trim().length>maxChars){lines.push(line.trim());line=w}else line+=" "+w;
+    });
+    if(line.trim()) lines.push(line.trim());
+    lines.slice(0,3).forEach((t,j)=>{
+      const tsp=make("tspan",{x:lx,dy:j===0?-(lines.length-1)*7:14});
+      tsp.textContent=t;
+      text.appendChild(tsp);
+    });
+    svg.appendChild(text);
+  });
+
+  // Scale labels.
+  [5,10,15,20,25].forEach(v=>{
+    const y=cy-R*(v/max);
+    const t=make("text",{x:cx+7,y:y-3,fill:"#7b8798","font-size":"10"});
+    t.textContent=v;
+    svg.appendChild(t);
+  });
+
+  // Profile polygon.
+  const pts=scores.map((s,i)=>point(i,Math.max(0,Math.min(max,s))));
+  svg.appendChild(make("polygon",{
+    points:pts.map(p=>p.join(",")).join(" "),
+    fill:"rgba(11,79,186,.16)",
+    stroke:"#0b4fba",
+    "stroke-width":4,
+    "stroke-linejoin":"round"
+  }));
+
+  pts.forEach(([x,y],i)=>{
+    svg.appendChild(make("circle",{
+      cx:x,cy:y,r:6,fill:"#fff",stroke:"#0b4fba","stroke-width":3
+    }));
+  });
+
+  // Center label.
+  const center=make("text",{x:cx,y:cy-5,"text-anchor":"middle",fill:"#071a67","font-size":"13","font-weight":"900"});
+  center.textContent="PEC";
+  svg.appendChild(center);
+  const center2=make("text",{x:cx,y:cy+13,"text-anchor":"middle",fill:"#667085","font-size":"10"});
+  center2.textContent="PROFILE";
+  svg.appendChild(center2);
+
+  // Ranked legend.
+  scores.map((score,i)=>({score,i}))
+    .sort((a,b)=>b.score-a.score)
+    .forEach(({score,i})=>{
+      const row=document.createElement("div");
+      row.className="legend-item";
+      row.innerHTML=`<span class="legend-dot"></span><span style="flex:1"><strong>${pecs[i].name}</strong></span><strong style="color:var(--navy)">${score}</strong>`;
+      legend.appendChild(row);
+    });
+}
+
+function showResults(){
+  const r=calc();
+  document.getElementById("quiz").classList.add("hidden");
+  document.getElementById("intro").classList.add("hidden");
+  document.getElementById("results").classList.add("show");
+  document.getElementById("totalScore").textContent=r.total;
+  drawRadar(r.corrected);
+  const grid=document.getElementById("scoreGrid");
+  grid.innerHTML="";
+  pecs.forEach((p,i)=>{
+    const s=r.corrected[i];
+    const pct=Math.max(0,Math.min(100,(s/25)*100));
+    const div=document.createElement("div"); div.className="score-card";
+    div.innerHTML=`<div class="score-head"><strong>${p.name}</strong><span class="score">${s}</span></div>
+      <div class="bar"><div style="width:${pct}%"></div></div>
+      <div class="muted">Original: ${r.raw[i]} ${r.subtract?`• Correction: -${r.subtract}`:"• No correction applied"}</div>`;
+    grid.appendChild(div);
+  });
+  document.getElementById("correctionText").innerHTML=
+    `<strong>Correction-factor score: ${r.correction}</strong><br>`+
+    (r.subtract?`Because the correction factor is 20 or greater, <strong>${r.subtract}</strong> point${r.subtract>1?"s":""} is subtracted from each PEC score.`:"Because the correction factor is 19 or less, no points are subtracted from the PEC scores.");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function restart(){
+  current=0; answers=Array(55).fill(null);
+  document.getElementById("results").classList.remove("show");
+  document.getElementById("intro").classList.remove("hidden");
+  document.getElementById("quiz").classList.remove("hidden");
+  render();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+render();
+</script>
+</body>
+</html>
